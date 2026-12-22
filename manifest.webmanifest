@@ -1,0 +1,18 @@
+{
+  "name": "بانک سؤال و جزوات روماتولوژی",
+  "short_name": "روماتولوژی",
+  "description": "بانک سؤال، جزوات، آزمون‌ساز و مرور درس مقدمات بیماری‌های روماتولوژی",
+  "start_url": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "fa",
+  "theme_color": "#5B4BDB",
+  "background_color": "#F7F5FF",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
