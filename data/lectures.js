@@ -290,7 +290,7 @@ window.APP_DATA.lectures = [
     "role": "مبحث روماتولوژی — جلسهٔ سوم",
     "course": "روماتولوژی",
     "chapters": 10,
-    "appendices": 1,
+    "appendices": 2,
     "figures": 21,
     "src": "./data/lec-ra.js",
     "toc": [
@@ -345,10 +345,15 @@ window.APP_DATA.lectures = [
         "title": "💊 اصول درمان و رده‌های دارویی"
       },
       {
+        "id": "app-summary",
+        "num": "★",
+        "title": "📌 خلاصه شب امتحانی",
+        "divider": "پیوست‌های مرجع"
+      },
+      {
         "id": "app-numbers",
         "num": "٪",
-        "title": "🔢 عددنامهٔ آرتریت روماتوئید",
-        "divider": "پیوست‌های مرجع"
+        "title": "🔢 عددنامهٔ آرتریت روماتوئید"
       }
     ]
   },
@@ -911,8 +916,8 @@ window.APP_DATA.lectures = [
     "role": "مبحث روماتولوژی — جلسهٔ دهم",
     "course": "روماتولوژی",
     "chapters": 7,
-    "appendices": 1,
-    "figures": 38,
+    "appendices": 2,
+    "figures": 42,
     "src": "./data/lec-scleroderma.js",
     "toc": [
       {
@@ -951,10 +956,15 @@ window.APP_DATA.lectures = [
         "title": "🧪 اتوآنتی‌بادی‌ها، معیارهای تشخیصی، پیش‌آگهی، درمان و سیر بیماری ★"
       },
       {
+        "id": "app-summary",
+        "num": "★",
+        "title": "📌 خلاصه شب امتحانی",
+        "divider": "پیوست‌های مرجع"
+      },
+      {
         "id": "app-numbers",
         "num": "٪",
-        "title": "🔢 عددنامه درصدها و عددهای مهم",
-        "divider": "پیوست‌های مرجع"
+        "title": "🔢 عددنامه درصدها و عددهای مهم"
       }
     ]
   },
