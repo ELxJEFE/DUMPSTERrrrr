@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rheum-qbank-v96';
+const CACHE_NAME = 'rheum-qbank-v101';
 const PRECACHE_URLS = [
   './',
   './index.html',

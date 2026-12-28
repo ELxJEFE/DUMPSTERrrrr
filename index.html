@@ -7463,7 +7463,7 @@ function openLecture(id, secId, skipHash, fromStart, autoPrint){
     if(LEC_CUR !== id) return;
     var docEl = $("#lecDoc");
     if(!docEl) return;
-    var coverHTML = (id === "scleroderma" || id === "ra-comprehensive") ? lecStatsDashboardHTML(lec) : (data.cover || "");
+    var coverHTML = (id === "scleroderma" || id === "ra-comprehensive" || id === "fibromyalgia-comprehensive" || id === "spondyloarthritis-comprehensive") ? lecStatsDashboardHTML(lec) : (data.cover || "");
     docEl.innerHTML = coverHTML + '<main class="manuscript book-content" id="lecManuscript">' + (data.main || "") + '</main>';
     lecNormalizeLectureBoxes(docEl);
     lecIndexBlocks();

@@ -367,7 +367,7 @@ window.APP_DATA.lectures = [
     "role": "متخصص روماتولوژی (Rheumatologist) — مبحث روماتولوژی، جلسهٔ چهارم",
     "course": "روماتولوژی",
     "chapters": 8,
-    "appendices": 1,
+    "appendices": 2,
     "figures": 38,
     "src": "./data/lec-fibromyalgia.js",
     "toc": [
@@ -412,10 +412,15 @@ window.APP_DATA.lectures = [
         "title": "💊 درمان دارویی در فیبرومیالژی"
       },
       {
+        "id": "app-summary",
+        "num": "★",
+        "title": "📌 خلاصه شب امتحانی",
+        "divider": "پیوست‌های مرجع"
+      },
+      {
         "id": "app-numbers",
         "num": "٪",
-        "title": "🔢 عددنامهٔ سندرم فیبرومیالژی",
-        "divider": "پیوست‌های مرجع"
+        "title": "🔢 عددنامهٔ سندرم فیبرومیالژی"
       }
     ]
   },
@@ -486,7 +491,7 @@ window.APP_DATA.lectures = [
     "role": "دانشگاه علوم پزشکی گیلان (GUMS) — مبحث اسپوندیلوآرتریت، برگرفته از Essential of Cecil 2022",
     "course": "روماتولوژی",
     "chapters": 8,
-    "appendices": 1,
+    "appendices": 2,
     "figures": 39,
     "src": "./data/lec-spondyloarthritis.js",
     "toc": [
@@ -531,10 +536,15 @@ window.APP_DATA.lectures = [
         "title": "📌 جمع‌بندی نهایی اسپوندیلوآرتریت (Summary - SpA)"
       },
       {
+        "id": "app-summary",
+        "num": "★",
+        "title": "📌 خلاصه شب امتحانی",
+        "divider": "پیوست‌های مرجع"
+      },
+      {
         "id": "app-numbers",
         "num": "٪",
-        "title": "🔢 عددنامه درصدها و عددهای مهم",
-        "divider": "پیوست‌های مرجع"
+        "title": "🔢 عددنامه درصدها و عددهای مهم"
       }
     ]
   },
