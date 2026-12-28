@@ -1593,6 +1593,69 @@ mark.q-hl-pink{background:var(--hl-pink-bg);color:inherit}
 .lec-doc mark.kw,.lec-doc .kw{color:var(--kw-fg)!important;background:var(--kw-bg);font-weight:700;padding:1px 6px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .lec-doc .closing-note{margin:24px 0 8px;padding:14px 18px;text-align:center;font-weight:700;font-size:.9375rem;color:var(--p-600);background:var(--bg-sunken);border:1px solid var(--border-subtle);border-radius:14px}
 :root[data-theme="dark"] .lec-doc .closing-note{color:var(--p-300)}
+.lec-doc #app-summary{--ch-accent:var(--p-500)}
+.lec-doc .cover-hero.lec-stats-hero{background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--border-strong);text-align:start;padding:20px;box-shadow:var(--shadow-sm)}
+.lec-doc .cover-hero.lec-stats-hero::before{display:none}
+.lec-dash-inner{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px}
+.lec-dash-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lec-dash-head-meta{flex:1;min-width:220px}
+.lec-dash-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:8px;background:var(--p-50);color:var(--p-700);border:1px solid var(--p-200);font-size:.75rem;font-weight:800;margin-bottom:8px}
+.lec-dash-title{margin:0 0 4px;font-size:clamp(1.18rem,2.6vw,1.55rem);font-weight:800;color:var(--text-primary);line-height:1.35}
+.lec-dash-sub{font-size:.8125rem;color:var(--text-secondary);line-height:1.65}
+.lec-dash-summary-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:7px 13px;border-radius:11px;background:var(--grad-primary);color:var(--on-primary);font-size:.8125rem;font-weight:800;border:none;cursor:pointer;box-shadow:var(--shadow-xs);white-space:nowrap}
+.lec-dash-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.lec-dash-kpi{background:var(--bg-sunken);border:1px solid var(--border-subtle);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.lec-dash-kpi-lbl{font-size:.7188rem;font-weight:700;color:var(--text-tertiary)}
+.lec-dash-kpi-val{font-size:1.25rem;font-weight:800;color:var(--text-primary);font-variant-numeric:tabular-nums;line-height:1.3}
+.lec-dash-kpi-sub{font-size:.7188rem;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.lec-dash-kpi.is-good .lec-dash-kpi-val{color:var(--ok-fg)}
+.lec-dash-kpi.is-dup .lec-dash-kpi-val{color:var(--p-600)}
+.lec-dash-kpi.is-warn .lec-dash-kpi-val{color:var(--bad-fg)}
+.lec-dash-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.lec-dash-panel{background:var(--bg-sunken);border:1px solid var(--border-subtle);border-radius:16px;padding:13px 14px;display:flex;flex-direction:column;gap:10px}
+.lec-dash-panel-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8438rem;font-weight:800;color:var(--text-primary)}
+.lec-dash-panel-note{font-size:.7188rem;font-weight:600;color:var(--text-tertiary)}
+.lec-dash-bars{display:flex;flex-direction:column;gap:7px}
+.lec-dash-bar-row{width:100%;display:grid;grid-template-columns:minmax(96px,1.15fr) minmax(0,1.45fr) 58px;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:var(--bg-surface);border:1px solid var(--border-subtle);text-align:start;cursor:pointer;transition:border-color .15s ease,transform .12s ease}
+.lec-dash-bar-row:hover{border-color:var(--p-300);transform:translateY(-1px)}
+.lec-dash-bar-row.is-empty{opacity:.68}
+.lec-dash-bar-row.is-nolec{cursor:default;border-style:dashed;border-color:var(--bad-fg)}
+.lec-dash-bar-row.is-nolec:hover{transform:none;border-color:var(--bad-fg)}
+.lec-dash-bar-lbl{font-size:.75rem;font-weight:700;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lec-dash-bar-track{height:10px;border-radius:999px;background:var(--bg-sunken);overflow:hidden;border:1px solid var(--border-subtle)}
+.lec-dash-bar-fill{display:block;height:100%;border-radius:999px;background:var(--grad-primary);min-width:0}
+.lec-dash-bar-row.is-nolec .lec-dash-bar-fill{background:var(--danger)}
+.lec-dash-bar-val{font-size:.75rem;font-weight:800;color:var(--text-secondary);text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lec-dash-donut-row{display:flex;align-items:center;gap:12px}
+.lec-dash-donut{width:76px;height:76px;flex:none}
+.lec-dash-donut-txt{font-size:.875rem;font-weight:800;fill:var(--text-primary);font-variant-numeric:tabular-nums}
+.lec-dash-donut-sub{font-size:.55rem;font-weight:700;fill:var(--text-tertiary)}
+.lec-dash-legend{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;font-size:.75rem;color:var(--text-secondary)}
+.lec-dash-leg-item{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.lec-dash-leg-k{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--text-primary)}
+.lec-dash-dot{width:9px;height:9px;border-radius:3px;flex:none}
+.lec-dash-dot.cov{background:var(--ans-bar)}
+.lec-dash-dot.nl{background:var(--danger)}
+.lec-dash-dot.dup{background:var(--p-500)}
+.lec-dash-topch-list{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.lec-dash-topch-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;background:var(--bg-surface);border:1px solid var(--border-subtle);text-align:start;cursor:pointer;font-size:.75rem;color:var(--text-primary)}
+.lec-dash-topch-btn:hover{border-color:var(--p-300)}
+.lec-dash-topch-name{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lec-dash-topch-cnt{flex:none;font-weight:800;color:var(--p-600);font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] .lec-dash-badge{background:rgba(var(--p4-rgb),.18);border-color:rgba(var(--p4-rgb),.32);color:var(--p-300)}
+:root[data-theme="dark"] .lec-dash-kpi.is-dup .lec-dash-kpi-val,:root[data-theme="dark"] .lec-dash-topch-cnt{color:var(--p-300)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .lec-dash-badge{background:rgba(var(--p4-rgb),.18);border-color:rgba(var(--p4-rgb),.32);color:var(--p-300)}
+  :root:not([data-theme="light"]) .lec-dash-kpi.is-dup .lec-dash-kpi-val,:root:not([data-theme="light"]) .lec-dash-topch-cnt{color:var(--p-300)}
+}
+@media (max-width:700px){
+  .lec-dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lec-dash-grid{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .lec-doc .cover-hero.lec-stats-hero{padding:15px 12px}
+  .lec-dash-bar-row{grid-template-columns:minmax(78px,1.05fr) minmax(0,1fr) 52px;gap:6px;padding:6px}
+}
 :root[data-lite="1"] .lec-reader{background-image:none!important;background-attachment:scroll!important}
 
 /* ============ STAGE 1: ALL 11 PALETTES (LIGHT & DARK) ============ */
@@ -2977,6 +3040,8 @@ body.printing-lec #lecDoc .lec-supervisor-note{display:none!important}
   body.printing-lec #lecDoc .cover-title{color:#1E3A8A!important}
   body.printing-lec #lecDoc .cover-pill,
   body.printing-lec #lecDoc .author-panel{background:#FFFFFF!important;border:0.75pt solid #CBD5E1!important;color:#111827!important}
+  body.printing-lec #lecDoc .lec-dash-summary-btn{display:none!important}
+  body.printing-lec #lecDoc .lec-dash-bar-fill{background:#1E3A8A!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 
   body.printing-lec #lecDoc .chapter{
     display:block!important;margin-bottom:18px;
@@ -5244,7 +5309,12 @@ function lecCardBlockHTML(lec, filteredToc, forceTocOpen){
   h += '<div class="lec-hc-acts">';
   h += '<button class="lec-open-btn" data-open-lec="' + esc(lec.id) + '">' + I.play + '<span>' + (resumeSec ? 'ادامه مطالعه (' + esc(resumeSec.length>22 ? resumeSec.slice(0,22)+"…" : resumeSec) + ')' : 'مطالعهٔ کامل جزوه') + '</span></button>';
   if(resumeSec) h += '<button class="chip" data-open-lec="' + esc(lec.id) + '" data-lec-start="1">از ابتدا</button>';
-  h += '<button class="chip" data-lec-pdf="' + esc(lec.id) + '" title="خروجی PDF از جزوه">📥 دانلود PDF</button>';
+  var hasSummarySec = toc.some(function(it){ return it.id === "app-summary"; });
+  if(hasSummarySec){
+    h += '<button class="chip" data-open-lec="' + esc(lec.id) + '" data-lec-sec="app-summary" title="مرور سریع شب امتحانی">📌 خلاصه شب امتحانی</button>';
+  } else {
+    h += '<button class="chip" data-lec-pdf="' + esc(lec.id) + '" title="خروجی PDF از جزوه">📥 دانلود PDF</button>';
+  }
   if(lec.session) h += '<button class="chip" data-lec-go-sess="' + lec.session + '">📝 سؤالات و خلاصهٔ جلسهٔ ' + fa(spOf(lec.session)) + '</button>';
   h += '</div></div>';
 
@@ -7172,6 +7242,118 @@ function lecDoPrint(raw){
   }, 60);
 }
 
+function lecStatsDashboardHTML(lec){
+  if(!lec) return "";
+  var sessIds = Array.isArray(lec.sessions) && lec.sessions.length ? lec.sessions : (lec.session ? [lec.session] : []);
+  if(!sessIds.length) return "";
+  var items = Q.filter(function(x){ return sessIds.indexOf(x.n) > -1 && qInCoverage(x); });
+  var total = items.length;
+  var toc = Array.isArray(lec.toc) ? lec.toc : [];
+  var chaps = [], chById = {};
+  toc.forEach(function(it, idx){
+    if(String(it.id || "").indexOf("ch") === 0){
+      var entry = { id: it.id, num: it.num || String(idx + 1), title: it.title || it.id, count: 0, order: idx };
+      chaps.push(entry);
+      chById[it.id] = entry;
+    }
+  });
+  var covered = 0, noLec = 0, dup = 0;
+  items.forEach(function(x){
+    if(qIsDup(x)) dup++;
+    var src = (typeof qHasLectureCoverage === "function" && qHasLectureCoverage(x) && typeof resolveLectureSource === "function") ? resolveLectureSource(x) : null;
+    if(src && src.lecId === lec.id && chById[src.chId]){
+      chById[src.chId].count++;
+      covered++;
+    } else {
+      noLec++;
+    }
+  });
+  var covPct = total ? (covered / total * 100) : 100;
+  var noLecPct = total ? (noLec / total * 100) : 0;
+  var dupPct = total ? (dup / total * 100) : 0;
+  var maxBar = Math.max.apply(null, chaps.map(function(c){ return c.count; }).concat([noLec, 1]));
+  var topChaps = chaps.filter(function(c){ return c.count > 0; }).slice().sort(function(a, b){
+    if(b.count !== a.count) return b.count - a.count;
+    return a.order - b.order;
+  }).slice(0, 3);
+  var hasSummary = toc.some(function(it){ return it.id === "app-summary"; });
+  var r = 30, circ = 2 * Math.PI * r;
+  var covDash = (Math.min(100, Math.max(0, covPct)) / 100) * circ;
+  var cleanChTitle = function(t){ return String(t || "").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F★]/gu, "").replace(/\s+/g, " ").trim(); };
+
+  var h = '<section class="cover-hero lec-stats-hero" id="lecStatsDash" aria-label="آمار سؤالات مرتبط با جزوه">';
+  h += '<div class="lec-dash-inner">';
+  h += '<div class="lec-dash-top"><div class="lec-dash-head-meta">';
+  h += '<span class="lec-dash-badge">' + esc(lec.course || "درس") + (lec.session ? ' · جلسهٔ ' + fa(spOf(lec.session)) : '') + '</span>';
+  h += '<h1 class="lec-dash-title" data-chunk="C001">' + esc(lec.title) + '</h1>';
+  h += '<div class="lec-dash-sub">آمار زندهٔ سؤالات این مبحث در بانک سؤال و توزیع فصل‌های امتحانی</div>';
+  h += '</div>';
+  if(hasSummary){
+    h += '<button type="button" class="lec-dash-summary-btn" data-lec-jump="app-summary">📌 خلاصه شب امتحانی</button>';
+  }
+  h += '</div>';
+
+  h += '<div class="lec-dash-kpis">';
+  h += '<div class="lec-dash-kpi"><span class="lec-dash-kpi-lbl">کل سؤالات مبحث</span><span class="lec-dash-kpi-val">' + fa(total) + '</span><span class="lec-dash-kpi-sub">سؤال مبحث‌دار</span></div>';
+  h += '<div class="lec-dash-kpi is-good"><span class="lec-dash-kpi-lbl">پوشش جزوه</span><span class="lec-dash-kpi-val">' + fmtPctFa(covPct) + '</span><span class="lec-dash-kpi-sub">' + fa(covered) + ' از ' + fa(total) + ' سؤال</span></div>';
+  h += '<div class="lec-dash-kpi is-dup"><span class="lec-dash-kpi-lbl">سؤالات تکراری</span><span class="lec-dash-kpi-val">' + fa(dup) + '</span><span class="lec-dash-kpi-sub">' + fmtPctFa(dupPct) + ' سهم تکرار</span></div>';
+  h += '<div class="lec-dash-kpi' + (noLec ? ' is-warn' : '') + '"><span class="lec-dash-kpi-lbl">بدون جزوه</span><span class="lec-dash-kpi-val">' + fa(noLec) + '</span><span class="lec-dash-kpi-sub">' + fmtPctFa(noLecPct) + ' خارج از متن</span></div>';
+  h += '</div>';
+
+  h += '<div class="lec-dash-grid">';
+  h += '<div class="lec-dash-panel">';
+  h += '<div class="lec-dash-panel-h"><span>📊 نمودار فراوانی فصل‌ها</span><span class="lec-dash-panel-note">کلیک برای رفتن به فصل</span></div>';
+  h += '<div class="lec-dash-bars">';
+  chaps.forEach(function(ch){
+    var wPct = maxBar ? Math.round((ch.count / maxBar) * 100) : 0;
+    var shortLbl = 'فصل ' + ch.num + ' · ' + cleanChTitle(ch.title);
+    h += '<button type="button" class="lec-dash-bar-row' + (ch.count === 0 ? ' is-empty' : '') + '" data-lec-jump="' + esc(ch.id) + '" title="' + esc(cleanChTitle(ch.title)) + '">';
+    h += '<span class="lec-dash-bar-lbl">' + esc(shortLbl) + '</span>';
+    h += '<span class="lec-dash-bar-track"><i class="lec-dash-bar-fill" style="width:' + wPct + '%"></i></span>';
+    h += '<span class="lec-dash-bar-val">' + fa(ch.count) + ' سؤال</span>';
+    h += '</button>';
+  });
+  if(noLec > 0){
+    var nlW = maxBar ? Math.round((noLec / maxBar) * 100) : 0;
+    h += '<div class="lec-dash-bar-row is-nolec">';
+    h += '<span class="lec-dash-bar-lbl">بدون جزوه (ارجاع‌نشده)</span>';
+    h += '<span class="lec-dash-bar-track"><i class="lec-dash-bar-fill" style="width:' + nlW + '%"></i></span>';
+    h += '<span class="lec-dash-bar-val">' + fa(noLec) + ' سؤال</span>';
+    h += '</div>';
+  }
+  h += '</div></div>';
+
+  h += '<div class="lec-dash-panel">';
+  h += '<div class="lec-dash-panel-h"><span>🎯 نسبت پوشش و فصل‌های پرتکرار</span></div>';
+  h += '<div class="lec-dash-donut-row">';
+  h += '<svg class="lec-dash-donut" viewBox="0 0 76 76" aria-hidden="true">' +
+       '<circle cx="38" cy="38" r="' + r + '" fill="none" stroke="var(--bg-surface)" stroke-width="8"/>' +
+       '<circle cx="38" cy="38" r="' + r + '" fill="none" stroke="var(--ans-bar)" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + covDash.toFixed(1) + ' ' + circ.toFixed(1) + '" transform="rotate(-90 38 38)"/>' +
+       '<text x="38" y="37" text-anchor="middle" class="lec-dash-donut-txt">' + fmtPctFa(covPct) + '</text>' +
+       '<text x="38" y="49" text-anchor="middle" class="lec-dash-donut-sub">پوشش</text>' +
+       '</svg>';
+  h += '<div class="lec-dash-legend">' +
+       '<div class="lec-dash-leg-item"><span class="lec-dash-leg-k"><i class="lec-dash-dot cov"></i>پوشش جزوه</span><b class="tabular">' + fa(covered) + ' (' + fmtPctFa(covPct) + ')</b></div>' +
+       '<div class="lec-dash-leg-item"><span class="lec-dash-leg-k"><i class="lec-dash-dot nl"></i>بدون جزوه</span><b class="tabular">' + fa(noLec) + ' (' + fmtPctFa(noLecPct) + ')</b></div>' +
+       '<div class="lec-dash-leg-item"><span class="lec-dash-leg-k"><i class="lec-dash-dot dup"></i>تکراری</span><b class="tabular">' + fa(dup) + ' (' + fmtPctFa(dupPct) + ')</b></div>' +
+       '</div></div>';
+
+  if(topChaps.length){
+    h += '<div class="lec-dash-topch-list">';
+    topChaps.forEach(function(tc, i){
+      var sharePct = total ? (tc.count / total * 100) : 0;
+      h += '<button type="button" class="lec-dash-topch-btn" data-lec-jump="' + esc(tc.id) + '">' +
+           '<span class="lec-dash-topch-name">' + fa(i + 1) + '. فصل ' + esc(tc.num) + ' — ' + esc(cleanChTitle(tc.title)) + '</span>' +
+           '<span class="lec-dash-topch-cnt">' + fa(tc.count) + ' سؤال (' + fmtPctFa(sharePct) + ')</span>' +
+           '</button>';
+    });
+    h += '</div>';
+  }
+  h += '</div></div>';
+  h += '</div></section>';
+  return h;
+}
+
 function openLecture(id, secId, skipHash, fromStart, autoPrint){
   var lec = lecById(id);
   if(!lec){ showToast("جزوه پیدا نشد"); return; }
@@ -7281,7 +7463,8 @@ function openLecture(id, secId, skipHash, fromStart, autoPrint){
     if(LEC_CUR !== id) return;
     var docEl = $("#lecDoc");
     if(!docEl) return;
-    docEl.innerHTML = (data.cover || "") + '<main class="manuscript book-content" id="lecManuscript">' + (data.main || "") + '</main>';
+    var coverHTML = (id === "scleroderma" || id === "ra-comprehensive") ? lecStatsDashboardHTML(lec) : (data.cover || "");
+    docEl.innerHTML = coverHTML + '<main class="manuscript book-content" id="lecManuscript">' + (data.main || "") + '</main>';
     lecNormalizeLectureBoxes(docEl);
     lecIndexBlocks();
     lecApplyHighlights();
@@ -7752,6 +7935,20 @@ document.addEventListener("click", function(e){
     if($("#lecReader") && $("#lecReader").classList.contains("open")) closeLecture(true);
     BACKTAB = "notes";
     openChat(goSid);
+    return;
+  }
+  if(a = g("[data-lec-go-qbank]")){
+    var qbSid = +a.dataset.lecGoQbank;
+    var qbLec = LEC_CUR ? lecById(LEC_CUR) : null;
+    var qbTopic = qbLec && qbLec.shortTitle ? qbLec.shortTitle : (topic(qbSid) ? topic(qbSid)[1] : "");
+    var mm1 = $("#lecMoreMenu"); if(mm1) mm1.hidden = true;
+    if($("#lecReader") && $("#lecReader").classList.contains("open")) closeLecture(true);
+    tab = "sessions";
+    if(qbTopic && typeof openTopicChat === "function" && D.some(function(r){ return r[1] === qbTopic; })){
+      openTopicChat(qbTopic);
+    } else if(qbSid){
+      openChat(qbSid);
+    }
     return;
   }
   if(a = g("[data-lec-pdf]")){
