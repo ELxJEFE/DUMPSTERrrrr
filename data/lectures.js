@@ -434,7 +434,7 @@ window.APP_DATA.lectures = [
     "role": "استادیار روماتولوژی (Assistant Professor of Rheumatology)، دانشگاه علوم پزشکی گیلان (GUMS)",
     "course": "روماتولوژی",
     "chapters": 7,
-    "appendices": 1,
+    "appendices": 2,
     "figures": 0,
     "src": "./data/lec-periarticular.js",
     "toc": [
@@ -474,10 +474,15 @@ window.APP_DATA.lectures = [
         "title": "💊 درمان اختلالات پری‌آرتریت (Treatment of Periarticular Disorders)"
       },
       {
+        "id": "app-summary",
+        "num": "★",
+        "title": "📌 خلاصه شب امتحانی",
+        "divider": "پیوست‌های مرجع"
+      },
+      {
         "id": "app-numbers",
         "num": "٪",
-        "title": "🔢 عددنامه درصدها و عددهای مهم",
-        "divider": "پیوست‌های مرجع"
+        "title": "🔢 عددنامه درصدها و عددهای مهم"
       }
     ]
   },
@@ -675,14 +680,14 @@ window.APP_DATA.lectures = [
   {
     "id": "vasculitis-large-behcet-comprehensive",
     "session": 7,
-    "title": "جزوه جامع واسکولیت عروق بزرگ و بیماری بهجت (Behçet’s Disease)",
-    "shortTitle": "واسکولیت عروق بزرگ و بهجت",
+    "title": "بهجت",
+    "shortTitle": "بهجت",
     "subtitleEn": "Behçet’s Disease — Epidemiology, Pathogenesis, Mucocutaneous & Ocular Manifestations, Pathergy, Vascular, Neurologic & GI Involvement, Clinical Diagnosis & Treatment (Harrison 2022)",
     "author": "دکتر شناور (I. Shenavar)",
     "role": "متخصص روماتولوژی (Rheumatologist)، GUMS — مبحث بیماری بهجت، برگرفته از Harrison 2022",
     "course": "روماتولوژی",
     "chapters": 8,
-    "appendices": 1,
+    "appendices": 2,
     "figures": 48,
     "src": "./data/lec-vasculitis-large-behcet.js",
     "toc": [
@@ -733,24 +738,34 @@ window.APP_DATA.lectures = [
         "divider": "بخش تکمیلی"
       },
       {
+        "id": "teacher-emphasis",
+        "num": "+",
+        "title": "توضیحات گامزیو"
+      },
+      {
+        "id": "app-summary",
+        "num": "★",
+        "title": "📌 خلاصه شب امتحانی",
+        "divider": "پیوست‌های مرجع"
+      },
+      {
         "id": "app-numbers",
         "num": "٪",
-        "title": "🔢 عددنامه درصدها و عددهای مهم",
-        "divider": "پیوست‌های مرجع"
+        "title": "🔢 عددنامه درصدها و عددهای مهم"
       }
     ]
   },
   {
     "id": "vasculitis-small-medium-comprehensive",
     "session": 8,
-    "title": "جزوه جامع واسکولیت عروق کوچک و متوسط (Small & Medium Vessel Vasculitis)",
-    "shortTitle": "واسکولیت عروق کوچک و متوسط",
+    "title": "واسکولیت عروق کوچک، متوسط و بزرگ",
+    "shortTitle": "واسکولیت عروق کوچک، متوسط و بزرگ",
     "subtitleEn": "Vasculitis — Definition, Chapel Hill Classification, Pathogenesis, ANCA-Associated Vasculitis (GPA, MPA, EGPA), IgA Vasculitis (HSP), PAN, Kawasaki Disease, GCA & Takayasu Arteritis (Cecil Essential Medicine 2022)",
     "author": "دکتر شناور (I. Shenavar)",
     "role": "متخصص روماتولوژی (Rheumatologist)، GUMS — مبحث واسکولیت، برگرفته از Cecil Essential Medicine 2022",
     "course": "روماتولوژی",
     "chapters": 8,
-    "appendices": 1,
+    "appendices": 2,
     "figures": 24,
     "src": "./data/lec-vasculitis-small-medium.js",
     "toc": [
@@ -795,10 +810,21 @@ window.APP_DATA.lectures = [
         "title": "🚨 ملاحظات تکمیلی درمان و رویکرد بالینی به بیمار مشکوک به واسکولیت"
       },
       {
+        "id": "teacher-emphasis",
+        "num": "+",
+        "title": "توضیحات گامزیو",
+        "divider": "بخش تکمیلی"
+      },
+      {
+        "id": "app-summary",
+        "num": "★",
+        "title": "📌 خلاصه شب امتحانی",
+        "divider": "پیوست‌های مرجع"
+      },
+      {
         "id": "app-numbers",
         "num": "٪",
-        "title": "🔢 عددنامه درصدها و عددهای مهم",
-        "divider": "پیوست‌های مرجع"
+        "title": "🔢 عددنامه درصدها و عددهای مهم"
       }
     ]
   },
