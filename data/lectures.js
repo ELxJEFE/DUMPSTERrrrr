@@ -62,7 +62,7 @@ window.APP_DATA.lectures = [
     "role": "استادیار روماتولوژی (Assistant Professor of Rheumatology)، دانشگاه علوم پزشکی گیلان (GUMS)",
     "course": "روماتولوژی",
     "chapters": 6,
-    "appendices": 1,
+    "appendices": 2,
     "figures": 0,
     "src": "./data/lec-approach.js",
     "toc": [
@@ -97,10 +97,15 @@ window.APP_DATA.lectures = [
         "title": "🩻 تصویربرداری تشخیصی در بیماری‌های مفصلی ★"
       },
       {
+        "id": "app-summary",
+        "num": "★",
+        "title": "📌 خلاصه شب امتحانی",
+        "divider": "پیوست‌های مرجع"
+      },
+      {
         "id": "app-numbers",
         "num": "٪",
-        "title": "🔢 عددنامه درصدها و عددهای مهم",
-        "divider": "پیوست‌های مرجع"
+        "title": "🔢 عددنامه درصدها و عددهای مهم"
       }
     ]
   },
@@ -114,7 +119,7 @@ window.APP_DATA.lectures = [
     "role": "استادیار روماتولوژی (Rheumatology)، دانشگاه علوم پزشکی گیلان (GUMS)",
     "course": "روماتولوژی",
     "chapters": 6,
-    "appendices": 1,
+    "appendices": 2,
     "figures": 11,
     "src": "./data/lec-lbp.js",
     "toc": [
@@ -149,10 +154,15 @@ window.APP_DATA.lectures = [
         "title": "📸 تصویربرداری در کمردرد و جمع‌بندی نهایی"
       },
       {
+        "id": "app-summary",
+        "num": "★",
+        "title": "📌 خلاصه شب امتحانی",
+        "divider": "پیوست‌های مرجع"
+      },
+      {
         "id": "app-numbers",
         "num": "٪",
-        "title": "عددنامه درصدها و عددهای مهم",
-        "divider": "پیوست‌های مرجع"
+        "title": "عددنامه درصدها و عددهای مهم"
       }
     ]
   },
@@ -166,7 +176,7 @@ window.APP_DATA.lectures = [
     "role": "استادیار روماتولوژی (Rheumatology)، دانشگاه علوم پزشکی گیلان (GUMS)",
     "course": "روماتولوژی",
     "chapters": 10,
-    "appendices": 1,
+    "appendices": 2,
     "figures": 24,
     "src": "./data/lec-oa.js",
     "toc": [
@@ -221,10 +231,15 @@ window.APP_DATA.lectures = [
         "title": "💊 درمان (Treatment)"
       },
       {
+        "id": "app-summary",
+        "num": "★",
+        "title": "📌 خلاصه شب امتحانی",
+        "divider": "پیوست‌های مرجع"
+      },
+      {
         "id": "app-numbers",
         "num": "٪",
-        "title": "🔢 عددنامه (فهرست درصدها و عددهای مهم با ارجاع اسلاید)",
-        "divider": "پیوست‌های مرجع"
+        "title": "🔢 عددنامه (فهرست درصدها و عددهای مهم با ارجاع اسلاید)"
       }
     ]
   },
@@ -238,7 +253,7 @@ window.APP_DATA.lectures = [
     "role": "استادیار روماتولوژی (Rheumatology)، دانشگاه علوم پزشکی گیلان (GUMS)",
     "course": "روماتولوژی",
     "chapters": 6,
-    "appendices": 1,
+    "appendices": 2,
     "figures": 6,
     "src": "./data/lec-np.js",
     "toc": [
@@ -273,10 +288,15 @@ window.APP_DATA.lectures = [
         "title": "🫀 علل عروقی و سایر علل گردن‌درد"
       },
       {
+        "id": "app-summary",
+        "num": "★",
+        "title": "📌 خلاصه شب امتحانی",
+        "divider": "پیوست‌های مرجع"
+      },
+      {
         "id": "app-numbers",
         "num": "٪",
-        "title": "٪ عددنامه درصدها و عددهای مهم",
-        "divider": "پیوست‌های مرجع"
+        "title": "٪ عددنامه درصدها و عددهای مهم"
       }
     ]
   },

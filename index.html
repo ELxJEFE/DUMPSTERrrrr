@@ -3651,10 +3651,65 @@ function qIsBehcetOrVascSubject(x,lecId){
   if(isBehcet)return lecId==="vasculitis-large-behcet-comprehensive";
   return (x.n===8?"vasculitis-small-medium-comprehensive":"vasculitis-large-behcet-comprehensive")===lecId;
 }
+function qIsLbpSubject(x){
+  var hasCov=(typeof qHasLectureCoverage==="function")?qHasLectureCoverage(x):(!qIsOutOfTopic(x)&&!qHasNoLecture(x));
+  var src=(hasCov&&typeof resolveLectureSource==="function")?resolveLectureSource(x):null;
+  if(src)return src.lecId==="lbp-comprehensive";
+  if(!x||x.n!==2||qIsOutOfTopic(x)||x.excludeCoverage)return false;
+  var stem=(x.q||"")+" "+(x.o&&x.c!=null&&x.o[x.c]?x.o[x.c].t||"":"");
+  var isOA=/استئو\s*[آا]رتریت|استئوارتریت|کندروسیت|اگر[کگ]ان|استئوفیت|غضروف|هیالورون|لوبریسین|هبردن|بوچارد/i.test(stem);
+  var isNP=/گردن[‌ ]?درد|درد گردن|دیسکوپاتی گردن|اسپورلینگ|میلوپاتی گردنی|ریشه عصبی گردنی|انگشتان ۴ و ۵/i.test(stem);
+  if(isOA||isNP)return false;
+  return /کمردرد|درد کمر|کمر|ساکروایلیاک|فاست|facet|تنگی کانال|لنگش عصبی|لنگش نوروژنیک|عصب فمورال|کشش فمورال|دم اسب|red flag|نشانه های خطر|نشانه‌های خطر|نوسیسپتیو|رادیكولار|رادیکولار|درد مکانیکی|درد حاد|مکانیکال|ریسک فاکتور/i.test(stem);
+}
+function qIsOaSubject(x){
+  var hasCov=(typeof qHasLectureCoverage==="function")?qHasLectureCoverage(x):(!qIsOutOfTopic(x)&&!qHasNoLecture(x));
+  var src=(hasCov&&typeof resolveLectureSource==="function")?resolveLectureSource(x):null;
+  if(src)return src.lecId==="oa-comprehensive";
+  if(!x||x.n!==2||qIsOutOfTopic(x)||x.excludeCoverage)return false;
+  var stem=(x.q||"")+" "+(x.o&&x.c!=null&&x.o[x.c]?x.o[x.c].t||"":"");
+  var isNP=/گردن[‌ ]?درد|درد گردن|دیسکوپاتی گردن|اسپورلینگ|میلوپاتی گردنی|ریشه عصبی گردنی|انگشتان ۴ و ۵/i.test(stem);
+  if(isNP)return false;
+  return /استئو\s*[آا]رتریت|استئوارتریت|آرتروز|کندروسیت|اگر[کگ]ان|استئوفیت|غضروف|هیالورون|لوبریسین|هبردن|بوچارد|شارکو|واروس|والگوس|خشکی صبحگاهی|بورس(?:یت)?\s*(?:تروکانتر|آنسرین)|تروکانتریک|ساب[‌ ]?کندرال|سینوویت|مکانورسپتور|چرخش داخلی|درد زانو|پرانتزی/i.test(stem);
+}
+function qIsNpSubject(x){
+  var hasCov=(typeof qHasLectureCoverage==="function")?qHasLectureCoverage(x):(!qIsOutOfTopic(x)&&!qHasNoLecture(x));
+  var src=(hasCov&&typeof resolveLectureSource==="function")?resolveLectureSource(x):null;
+  if(src)return src.lecId==="np-comprehensive";
+  if(!x||x.n!==2||qIsOutOfTopic(x)||x.excludeCoverage)return false;
+  var stem=(x.q||"")+" "+(x.o&&x.c!=null&&x.o[x.c]?x.o[x.c].t||"":"");
+  var isLBP=/کمردرد|درد کمر|ساکروایلیاک|لنگش عصبی|لنگش نوروژنیک|عصب فمورال|کشش فمورال|دم اسب|نوسیسپتیو|درد مکانیکی|ریسک فاکتور درد کمر/i.test(stem);
+  var isOA=/استئو\s*[آا]رتریت|استئوارتریت|آرتروز|کندروسیت|اگر[کگ]ان|استئوفیت|غضروف|هیالورون|لوبریسین|هبردن|بوچارد|شارکو|واروس|والگوس|درد زانو|پرانتزی/i.test(stem);
+  if(isLBP||isOA)return false;
+  return /گردن[‌ ]?درد|درد گردن|دیسکوپاتی|اسپورلینگ|اسپورینگ|spurling|میلوپاتی گردنی|رادیکولوپاتی گردنی|ریشه عصبی گردنی|انگشتان ۴ و ۵|لرمیت|lhermitte/i.test(stem);
+}
+function qIsApproachSubject(x){
+  var hasCov=(typeof qHasLectureCoverage==="function")?qHasLectureCoverage(x):(!qIsOutOfTopic(x)&&!qHasNoLecture(x));
+  var src=(hasCov&&typeof resolveLectureSource==="function")?resolveLectureSource(x):null;
+  if(src)return src.lecId==="approach-comprehensive";
+  if(!x||x.n!==1||qIsOutOfTopic(x)||x.excludeCoverage)return false;
+  var stem=(x.q||"")+" "+(x.o&&x.c!=null&&x.o[x.c]?x.o[x.c].t||"":"");
+  var isImmune=/ایمنی|nk\b|natural killer|mhc|apc|دندریتیک|انگل|ائوزینوفیل|نوتروفیل|ماکروفاژ|بافت چربی|adipose|سایتوکین|سیتوکین|سیتوتوکسی|tcell|\bt ?cell\b|bcell|\bil-?12\b/i.test(stem);
+  var isARF=/تب(?: حاد)? روماتیسمی|\barf\b|کره سیدنهام|پنی[‌ ]?سیلین/i.test(stem);
+  if(isImmune||isARF)return false;
+  return /مفصل|سینوی|سینووی|آرتروزنتر|آرتروسنتز|آسپیراسیون|اسپیراسیون|اسپیره|آرتریت|ارتربت|سپتیک|septic|عفونی|گنوره|گونوکوک|سودوموناس|کرایتریا|وراثت|hinge|البومین|آلبومین/i.test(stem);
+}
 function lecSubjectQuestions(lec){
   if(!lec)return [];
+  if(lec.id==="approach-comprehensive"){
+    return Q.filter(function(x){return !qIsOutOfTopic(x)&&qIsApproachSubject(x)});
+  }
   if(lec.id==="vasculitis-large-behcet-comprehensive"||lec.id==="vasculitis-small-medium-comprehensive"){
     return Q.filter(function(x){return !qIsOutOfTopic(x)&&qIsBehcetOrVascSubject(x,lec.id)});
+  }
+  if(lec.id==="lbp-comprehensive"){
+    return Q.filter(function(x){return !qIsOutOfTopic(x)&&qIsLbpSubject(x)});
+  }
+  if(lec.id==="oa-comprehensive"){
+    return Q.filter(function(x){return !qIsOutOfTopic(x)&&qIsOaSubject(x)});
+  }
+  if(lec.id==="np-comprehensive"){
+    return Q.filter(function(x){return !qIsOutOfTopic(x)&&qIsNpSubject(x)});
   }
   var sessIds=Array.isArray(lec.sessions)&&lec.sessions.length?lec.sessions:(lec.session?[lec.session]:[]);
   if(!sessIds.length)return [];
@@ -7489,7 +7544,7 @@ function openLecture(id, secId, skipHash, fromStart, autoPrint){
     if(LEC_CUR !== id) return;
     var docEl = $("#lecDoc");
     if(!docEl) return;
-    var coverHTML = (id === "scleroderma" || id === "ra-comprehensive" || id === "fibromyalgia-comprehensive" || id === "spondyloarthritis-comprehensive" || id === "periarticular-comprehensive" || id === "vasculitis-small-medium-comprehensive" || id === "vasculitis-large-behcet-comprehensive") ? lecStatsDashboardHTML(lec) : (data.cover || "");
+    var coverHTML = (id === "approach-comprehensive" || id === "scleroderma" || id === "ra-comprehensive" || id === "fibromyalgia-comprehensive" || id === "spondyloarthritis-comprehensive" || id === "periarticular-comprehensive" || id === "vasculitis-small-medium-comprehensive" || id === "vasculitis-large-behcet-comprehensive" || id === "lbp-comprehensive" || id === "oa-comprehensive" || id === "np-comprehensive") ? lecStatsDashboardHTML(lec) : (data.cover || "");
     docEl.innerHTML = coverHTML + '<main class="manuscript book-content" id="lecManuscript">' + (data.main || "") + '</main>';
     lecNormalizeLectureBoxes(docEl);
     lecIndexBlocks();
@@ -7965,12 +8020,15 @@ document.addEventListener("click", function(e){
   }
   if(a = g("[data-lec-go-qbank]")){
     var qbSid = +a.dataset.lecGoQbank;
-    var qbLec = LEC_CUR ? lecById(LEC_CUR) : lecById(qbSid === 7 ? "vasculitis-large-behcet-comprehensive" : (qbSid === 8 ? "vasculitis-small-medium-comprehensive" : ""));
+    var qbInApproach = !!(a.closest && a.closest("#approach-reader"));
+    var qbInOa = !!(a.closest && a.closest("#oa-reader"));
+    var qbInNp = !!(a.closest && a.closest("#np-reader"));
+    var qbLec = LEC_CUR ? lecById(LEC_CUR) : lecById(qbInApproach ? "approach-comprehensive" : (qbInOa ? "oa-comprehensive" : (qbInNp ? "np-comprehensive" : (qbSid === 7 ? "vasculitis-large-behcet-comprehensive" : (qbSid === 8 ? "vasculitis-small-medium-comprehensive" : (qbSid === 2 ? "lbp-comprehensive" : ""))))));
     var qbTopic = qbLec && qbLec.shortTitle ? qbLec.shortTitle : (topic(qbSid) ? topic(qbSid)[1] : "");
     var mm1 = $("#lecMoreMenu"); if(mm1) mm1.hidden = true;
     if($("#lecReader") && $("#lecReader").classList.contains("open")) closeLecture(true);
     tab = "sessions";
-    if(qbLec && (qbLec.id === "vasculitis-large-behcet-comprehensive" || qbLec.id === "vasculitis-small-medium-comprehensive") && typeof openLecSubjectChat === "function"){
+    if(qbLec && (qbLec.id === "approach-comprehensive" || qbLec.id === "vasculitis-large-behcet-comprehensive" || qbLec.id === "vasculitis-small-medium-comprehensive" || qbLec.id === "lbp-comprehensive" || qbLec.id === "oa-comprehensive" || qbLec.id === "np-comprehensive") && typeof openLecSubjectChat === "function"){
       openLecSubjectChat(qbLec);
     } else if(qbTopic && typeof openTopicChat === "function" && D.some(function(r){ return r[1] === qbTopic; })){
       openTopicChat(qbTopic);
