@@ -3694,8 +3694,41 @@ function qIsApproachSubject(x){
   if(isImmune||isARF)return false;
   return /مفصل|سینوی|سینووی|آرتروزنتر|آرتروسنتز|آسپیراسیون|اسپیراسیون|اسپیره|آرتریت|ارتربت|سپتیک|septic|عفونی|گنوره|گونوکوک|سودوموناس|کرایتریا|وراثت|hinge|البومین|آلبومین/i.test(stem);
 }
+function qIsImmuneSubject(x){
+  var hasCov=(typeof qHasLectureCoverage==="function")?qHasLectureCoverage(x):(!qIsOutOfTopic(x)&&!qHasNoLecture(x));
+  var src=(hasCov&&typeof resolveLectureSource==="function")?resolveLectureSource(x):null;
+  if(src)return src.lecId==="immune-review-comprehensive";
+  if(!x||x.n!==1||qIsOutOfTopic(x)||x.excludeCoverage)return false;
+  var stem=(x.q||"")+" "+(x.o&&x.c!=null&&x.o[x.c]?x.o[x.c].t||"":"");
+  var isARF=/تب(?: حاد)? روماتیسمی|\barf\b|کره سیدنهام|پنی[‌ ]?سیلین/i.test(stem);
+  if(isARF)return false;
+  return /ایمنی|nk\b|natural killer|mhc|apc|دندریتیک|انگل|ائوزینوفیل|نوتروفیل|ماکروفاژ|بافت چربی|adipose|سایتوکین|سیتوکین|سیتوتوکسی|tcell|\bt ?cell\b|bcell|\bil-?12\b/i.test(stem);
+}
+function qIsLupus1Subject(x){
+  var hasCov=(typeof qHasLectureCoverage==="function")?qHasLectureCoverage(x):(!qIsOutOfTopic(x)&&!qHasNoLecture(x));
+  var src=(hasCov&&typeof resolveLectureSource==="function")?resolveLectureSource(x):null;
+  if(src)return src.lecId==="lupus-1";
+  if(!x||x.n!==9||qIsOutOfTopic(x)||x.excludeCoverage)return false;
+  var stem=(x.q||"")+" "+(x.o&&x.c!=null&&x.o[x.c]?x.o[x.c].t||"":"");
+  var isLupus2=/کلیه|نفریت|گلومرول|پریکاردیت|قلبی|ریوی|گوارشی|نورولوژیک|روانی|آنمی|همولیتیک|کومبس|ترومبوسیتوپنی|SLICC|EULAR|معیار|آنتی[‌ ]?فسفولیپید|\baps\b|ترومبوآمبولی|درمان|IUD|پیشگیری از بارداری|بارداری|نوزادی|anti-?sm|اختصاصی[‌ ]?ترین|افزایش پلاکت/i.test(stem);
+  if(isLupus2)return false;
+  return /لوپوس|SLE|اپیدمیولوژی|شیوع|بروز|تظاهر|شدیدتر|سن|سالمند|نوجوان|دختر|پاتوژنز|ژنتیک|کمپلمان|هورمون|استروژن|اینترفرون|پلاسموسیتوئید|اتوآنتی[‌ ]?بادی|ANA|dsDNA|راش|مالار|دیسکوئید|DLE|SCLE|آلوپسی|آرتریت|ژاکو/i.test(stem);
+}
+function qIsLupus2Subject(x){
+  var hasCov=(typeof qHasLectureCoverage==="function")?qHasLectureCoverage(x):(!qIsOutOfTopic(x)&&!qHasNoLecture(x));
+  var src=(hasCov&&typeof resolveLectureSource==="function")?resolveLectureSource(x):null;
+  if(src)return src.lecId==="lupus-2";
+  if(!x||x.n!==9||qIsOutOfTopic(x)||x.excludeCoverage)return false;
+  var stem=(x.q||"")+" "+(x.o&&x.c!=null&&x.o[x.c]?x.o[x.c].t||"":"");
+  var isLupus2=/کلیه|نفریت|گلومرول|پریکاردیت|قلبی|ریوی|گوارشی|نورولوژیک|روانی|آنمی|همولیتیک|کومبس|ترومبوسیتوپنی|SLICC|EULAR|معیار|آنتی[‌ ]?فسفولیپید|\baps\b|ترومبوآمبولی|درمان|IUD|پیشگیری از بارداری|بارداری|نوزادی|anti-?sm|اختصاصی[‌ ]?ترین|افزایش پلاکت/i.test(stem);
+  if(isLupus2)return true;
+  return !qIsLupus1Subject(x);
+}
 function lecSubjectQuestions(lec){
   if(!lec)return [];
+  if(lec.id==="immune-review-comprehensive"){
+    return Q.filter(function(x){return !qIsOutOfTopic(x)&&qIsImmuneSubject(x)});
+  }
   if(lec.id==="approach-comprehensive"){
     return Q.filter(function(x){return !qIsOutOfTopic(x)&&qIsApproachSubject(x)});
   }
@@ -3710,6 +3743,12 @@ function lecSubjectQuestions(lec){
   }
   if(lec.id==="np-comprehensive"){
     return Q.filter(function(x){return !qIsOutOfTopic(x)&&qIsNpSubject(x)});
+  }
+  if(lec.id==="lupus-1"){
+    return Q.filter(function(x){return !qIsOutOfTopic(x)&&qIsLupus1Subject(x)});
+  }
+  if(lec.id==="lupus-2"){
+    return Q.filter(function(x){return !qIsOutOfTopic(x)&&qIsLupus2Subject(x)});
   }
   var sessIds=Array.isArray(lec.sessions)&&lec.sessions.length?lec.sessions:(lec.session?[lec.session]:[]);
   if(!sessIds.length)return [];
@@ -7544,7 +7583,7 @@ function openLecture(id, secId, skipHash, fromStart, autoPrint){
     if(LEC_CUR !== id) return;
     var docEl = $("#lecDoc");
     if(!docEl) return;
-    var coverHTML = (id === "approach-comprehensive" || id === "scleroderma" || id === "ra-comprehensive" || id === "fibromyalgia-comprehensive" || id === "spondyloarthritis-comprehensive" || id === "periarticular-comprehensive" || id === "vasculitis-small-medium-comprehensive" || id === "vasculitis-large-behcet-comprehensive" || id === "lbp-comprehensive" || id === "oa-comprehensive" || id === "np-comprehensive") ? lecStatsDashboardHTML(lec) : (data.cover || "");
+    var coverHTML = (id === "immune-review-comprehensive" || id === "approach-comprehensive" || id === "scleroderma" || id === "ra-comprehensive" || id === "fibromyalgia-comprehensive" || id === "spondyloarthritis-comprehensive" || id === "periarticular-comprehensive" || id === "vasculitis-small-medium-comprehensive" || id === "vasculitis-large-behcet-comprehensive" || id === "lbp-comprehensive" || id === "oa-comprehensive" || id === "np-comprehensive" || id === "lupus-1" || id === "lupus-2" || id === "myopathy-comprehensive") ? lecStatsDashboardHTML(lec) : (data.cover || "");
     docEl.innerHTML = coverHTML + '<main class="manuscript book-content" id="lecManuscript">' + (data.main || "") + '</main>';
     lecNormalizeLectureBoxes(docEl);
     lecIndexBlocks();
@@ -8020,15 +8059,19 @@ document.addEventListener("click", function(e){
   }
   if(a = g("[data-lec-go-qbank]")){
     var qbSid = +a.dataset.lecGoQbank;
+    var qbInImmune = !!(a.closest && a.closest("#immune-reader"));
     var qbInApproach = !!(a.closest && a.closest("#approach-reader"));
     var qbInOa = !!(a.closest && a.closest("#oa-reader"));
     var qbInNp = !!(a.closest && a.closest("#np-reader"));
-    var qbLec = LEC_CUR ? lecById(LEC_CUR) : lecById(qbInApproach ? "approach-comprehensive" : (qbInOa ? "oa-comprehensive" : (qbInNp ? "np-comprehensive" : (qbSid === 7 ? "vasculitis-large-behcet-comprehensive" : (qbSid === 8 ? "vasculitis-small-medium-comprehensive" : (qbSid === 2 ? "lbp-comprehensive" : ""))))));
+    var qbInMyo = !!(a.closest && a.closest("#myopathy-reader"));
+    var qbInLupus1 = !!(a.closest && a.closest("#lupus1-reader"));
+    var qbInLupus2 = !!(a.closest && a.closest("#lupus2-reader"));
+    var qbLec = LEC_CUR ? lecById(LEC_CUR) : lecById(qbInImmune ? "immune-review-comprehensive" : (qbInApproach ? "approach-comprehensive" : (qbInOa ? "oa-comprehensive" : (qbInNp ? "np-comprehensive" : (qbInMyo ? "myopathy-comprehensive" : (qbInLupus1 ? "lupus-1" : (qbInLupus2 ? "lupus-2" : (qbSid === 7 ? "vasculitis-large-behcet-comprehensive" : (qbSid === 8 ? "vasculitis-small-medium-comprehensive" : (qbSid === 2 ? "lbp-comprehensive" : ""))))))))));
     var qbTopic = qbLec && qbLec.shortTitle ? qbLec.shortTitle : (topic(qbSid) ? topic(qbSid)[1] : "");
     var mm1 = $("#lecMoreMenu"); if(mm1) mm1.hidden = true;
     if($("#lecReader") && $("#lecReader").classList.contains("open")) closeLecture(true);
     tab = "sessions";
-    if(qbLec && (qbLec.id === "approach-comprehensive" || qbLec.id === "vasculitis-large-behcet-comprehensive" || qbLec.id === "vasculitis-small-medium-comprehensive" || qbLec.id === "lbp-comprehensive" || qbLec.id === "oa-comprehensive" || qbLec.id === "np-comprehensive") && typeof openLecSubjectChat === "function"){
+    if(qbLec && (qbLec.id === "immune-review-comprehensive" || qbLec.id === "approach-comprehensive" || qbLec.id === "vasculitis-large-behcet-comprehensive" || qbLec.id === "vasculitis-small-medium-comprehensive" || qbLec.id === "lbp-comprehensive" || qbLec.id === "oa-comprehensive" || qbLec.id === "np-comprehensive" || qbLec.id === "lupus-1" || qbLec.id === "lupus-2" || qbLec.id === "myopathy-comprehensive") && typeof openLecSubjectChat === "function"){
       openLecSubjectChat(qbLec);
     } else if(qbTopic && typeof openTopicChat === "function" && D.some(function(r){ return r[1] === qbTopic; })){
       openTopicChat(qbTopic);
