@@ -10,7 +10,7 @@ window.APP_DATA.lectures = [
     "role": "استادیار روماتولوژی، دانشگاه علوم پزشکی گیلان (GUMS)",
     "course": "روماتولوژی",
     "chapters": 6,
-    "appendices": 1,
+    "appendices": 2,
     "figures": 3,
     "src": "./data/lec-immune-review.js",
     "toc": [
@@ -45,10 +45,15 @@ window.APP_DATA.lectures = [
         "title": "🏛️ لنفوسیت‌های مبتدی، گسترش کلونی و اندام‌های سیستم ایمنی"
       },
       {
+        "id": "app-summary",
+        "num": "★",
+        "title": "📌 خلاصه شب امتحانی",
+        "divider": "پیوست‌های مرجع"
+      },
+      {
         "id": "app-numbers",
         "num": "٪",
-        "title": "🔢 عددنامه درصدها و عددهای مهم",
-        "divider": "پیوست‌های مرجع"
+        "title": "🔢 عددنامه درصدها و عددهای مهم"
       }
     ]
   },
@@ -858,7 +863,7 @@ window.APP_DATA.lectures = [
     "role": "مبحث روماتولوژی — جلسهٔ نهم (بخش اول)",
     "course": "روماتولوژی",
     "chapters": 7,
-    "appendices": 1,
+    "appendices": 2,
     "figures": 46,
     "src": "./data/lec-lupus.js",
     "toc": [
@@ -898,10 +903,15 @@ window.APP_DATA.lectures = [
         "title": "🦴 تظاهرات اسکلتی‌عضلانی (Musculoskeletal System): آرتریت، آرتروپاتی ژاکو و عوارض استخوانی ★"
       },
       {
+        "id": "app-summary",
+        "num": "★",
+        "title": "📌 خلاصه شب امتحانی",
+        "divider": "پیوست‌های مرجع"
+      },
+      {
         "id": "app-numbers",
         "num": "٪",
-        "title": "🔢 عددنامه درصدها و عددهای مهم",
-        "divider": "پیوست‌های مرجع"
+        "title": "🔢 عددنامه درصدها و عددهای مهم"
       }
     ]
   },
@@ -915,7 +925,7 @@ window.APP_DATA.lectures = [
     "role": "مبحث روماتولوژی — جلسهٔ نهم (بخش دوم)",
     "course": "روماتولوژی",
     "chapters": 7,
-    "appendices": 1,
+    "appendices": 2,
     "figures": 29,
     "src": "./data/lec-lupus-2.js",
     "toc": [
@@ -955,10 +965,15 @@ window.APP_DATA.lectures = [
         "title": "🩸 سندرم آنتی‌فسفولیپید (Antiphospholipid Syndrome, APS) ★"
       },
       {
+        "id": "app-summary",
+        "num": "★",
+        "title": "📌 خلاصه شب امتحانی",
+        "divider": "پیوست‌های مرجع"
+      },
+      {
         "id": "app-numbers",
         "num": "٪",
-        "title": "🔢 عددنامه درصدها و عددهای مهم",
-        "divider": "پیوست‌های مرجع"
+        "title": "🔢 عددنامه درصدها و عددهای مهم"
       }
     ]
   },
@@ -1034,7 +1049,7 @@ window.APP_DATA.lectures = [
     "role": "استادیار روماتولوژی (Assistant Professor of Rheumatology)، دانشگاه علوم پزشکی گیلان (GUMS)",
     "course": "روماتولوژی",
     "chapters": 7,
-    "appendices": 1,
+    "appendices": 2,
     "figures": 9,
     "src": "./data/lec-myopathy.js",
     "toc": [
@@ -1074,10 +1089,15 @@ window.APP_DATA.lectures = [
         "title": "🧩 میوزیت با اجسام انکلوزیونی (Inclusion Body Myositis, IBM) ★"
       },
       {
+        "id": "app-summary",
+        "num": "★",
+        "title": "📌 خلاصه شب امتحانی",
+        "divider": "پیوست‌های مرجع"
+      },
+      {
         "id": "app-numbers",
         "num": "٪",
-        "title": "🔢 عددنامه درصدها و عددهای مهم",
-        "divider": "پیوست‌های مرجع"
+        "title": "🔢 عددنامه درصدها و عددهای مهم"
       }
     ]
   }
